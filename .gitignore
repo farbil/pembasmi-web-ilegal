@@ -1,0 +1,23 @@
+# Data hasil tool, jangan ikut ke GitHub
+*.txt
+*.csv
+daftar_judi.txt
+kandidat*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rahasia / environment
+.env
+.env.*
+!.env.example
+
+# Editor & sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
