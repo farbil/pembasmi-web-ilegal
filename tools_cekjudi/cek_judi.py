@@ -1,6 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Cek indikasi situs judi online. Batch, paralel, render JS, subdomain pasif.
-"""
+
 import argparse
 import csv
 import json
