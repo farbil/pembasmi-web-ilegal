@@ -17,8 +17,6 @@ DAFTAR = CARI / "daftar_judi.txt"
 HASIL = CARI / "hasil.csv"
 PY = sys.executable
 
-# Palet 256 warna dengan luminansi menengah: tetap terbaca di terminal terang
-# maupun gelap, dan selalu didampingi teks supaya warna bukan satu-satunya penanda.
 RESET = "\033[0m"
 BOLD = "\033[1m"
 
