@@ -32,3 +32,7 @@ dengan skor tertinggi. Hasil lengkap tersimpan sebagai CSV.
 
 Skor adalah triase, bukan bukti. Situs dengan proteksi bot bisa gagal dibaca.
 Keputusan hukum tetap di otoritas.
+
+## disclaimer
+
+ini adalah tool opensource yang kalian juga bisa ikut kembangkan agar nantinya bisa lebih baik lagi
