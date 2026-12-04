@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""GUI untuk cek_judi.py.
 
-    python gui.py
-
-Butuh Tkinter, yang sudah termasuk di installer Python Windows.
-"""
 import os
 import queue
 import subprocess
