@@ -5,9 +5,10 @@ Dua tool dalam satu menu terminal:
 - `tools2_carijudi` mengumpulkan kandidat domain (blocklist publik atau pencarian Bing).
 - `tools_cekjudi` memeriksa satu atau banyak domain, lalu menilai indikasinya.
 
-## Jalankan
+## Jalankan di windows powershell
 
 ```powershell
+git clone https://github.com/frizzzyz/tool-pembasmi-judi
 cd tool_pembasmi_judi
 python menu.py
 ```
