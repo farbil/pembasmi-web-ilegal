@@ -35,7 +35,6 @@ def _tema_gelap():
 
 _GELAP = _tema_gelap()
 
-# Rasio kontras terukur: merah 5.3:1 di latar gelap, 5.4:1 di latar terang.
 RED = "\033[38;5;196m" if _GELAP else "\033[38;5;160m"
 GREEN = "\033[38;5;28m"    # 4.5:1 hitam, 4.7:1 putih
 AMBER = "\033[38;5;130m"   # 4.5:1 hitam, 4.7:1 putih
