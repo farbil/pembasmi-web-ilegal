@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Cari domain judi online -> file txt.
 
-    python cari_judi.py                 # unduh blocklist publik -> daftar_judi.txt
-    python cari_judi.py --cari          # cari kandidat baru via Bing -> kandidat.txt
-    python cari_judi.py --cari --kata "slot dana" --kata "maxwin138"
-    python cari_judi.py --self-test
-
-Verifikasi kandidat dengan tools1:
-    python ..\\tools\\cek_judi.py --file kandidat.txt --workers 6 --csv hasil.csv
-
-shortcut: satu halaman hasil per kata kunci; Bing mengabaikan count/first.
-Upgrade path: tambah kata kunci lewat --kata atau KATA saat Bing mulai kosong.
-"""
 import argparse
 import datetime as dt
 import re
