@@ -195,6 +195,11 @@ class App(tk.Tk):
     def close(self):
         if self.proc and self.proc.poll() is None:
             self.proc.terminate()
+        if self.tmp:
+            try:
+                os.unlink(self.tmp)
+            except OSError:
+                pass
         self.destroy()
 
 

@@ -76,10 +76,15 @@ def tanya(prompt, default=""):
 
 def tanya_ya(prompt, default=False):
     d = "y" if default else "n"
-    val = input(f"{prompt} (y/n) [{d}]: ").strip().lower()
-    if not val:
-        return default
-    return val in ("y", "ya", "yes")
+    while True:
+        val = input(f"{prompt} (y/n) [{d}]: ").strip().lower()
+        if not val:
+            return default
+        if val in ("y", "ya", "yes"):
+            return True
+        if val in ("n", "tidak", "no"):
+            return False
+        print(c("  Jawab y atau n.", AMBER))
 
 
 def tanya_angka(prompt, default, minimum=1, maksimum=64, tipe=int):
@@ -147,6 +152,9 @@ def siapkan_file(path):
     if not path:
         return ""
     p = Path(path)
+    if p.is_dir():
+        print(c("  Path itu folder, isi nama filenya.", RED))
+        return ""
     if p.parent and not p.parent.exists():
         if tanya_ya(f"  Folder {p.parent} belum ada, buat sekarang?", True):
             try:
@@ -228,9 +236,7 @@ def warna_verdict(verdict):
     v = verdict.upper()
     if "KUAT" in v or "DIBLOKIR" in v:
         return RED
-    if "MANUAL" in v or "PROTEKSI" in v or "DITOLAK" in v:
-        return AMBER
-    if "GAGAL" in v or "ERROR" in v:
+    if any(k in v for k in ("MANUAL", "PROTEKSI", "DITOLAK", "GAGAL", "ERROR")):
         return AMBER
     return GREEN
 
@@ -292,12 +298,16 @@ def menu_cari():
         if k.strip():
             args += ["--kata", k.strip()]
     if jalan(args, CARI) == 0:
-        print(c(f"\n  {hitung_kandidat(out)} domain disimpan di: {out}", GREEN))
+        jumlah = hitung_kandidat(out)
+        warna = GREEN if jumlah else AMBER
+        print(c(f"\n  {jumlah} domain disimpan di: {out}", warna))
 
 
 def menu_blocklist():
     judul("Perbarui blocklist publik")
-    out = tanya("  Simpan ke", str(DAFTAR))
+    out = siapkan_file(tanya("  Simpan ke", str(DAFTAR)))
+    if not out:
+        return
     if jalan([PY, "cari_judi.py", "-o", out], CARI) == 0:
         print(c(f"\n  Selesai. File: {out}", GREEN))
 
@@ -317,6 +327,10 @@ def menu_cek(domain_list=None, dari_file=None):
                 print(c("  Tidak ada domain.", AMBER))
                 return
 
+    if dari_file and hitung_kandidat(dari_file) == 0:
+        print(c("  File tidak berisi domain.", AMBER))
+        return
+
     if not cek_dependency():
         return
 
@@ -325,6 +339,9 @@ def menu_cek(domain_list=None, dari_file=None):
     if dari_file and tanya_ya("  Batasi jumlah domain", False):
         limit = str(tanya_angka("  Jumlah maksimal", 50, 1, 100000))
     csv_out = siapkan_file(tanya("  Simpan CSV", str(HASIL)))
+    if not csv_out:
+        print(c("  Dibatalkan, file CSV tidak valid.", AMBER))
+        return
     args = bangun_args_cek(dari_file, domain_list, opsi, csv_out, limit)
     kode = jalan(args, CEK)
     if kode == 0:
@@ -362,6 +379,9 @@ def menu_pipeline():
         limit = str(tanya_angka("  Jumlah maksimal", min(jumlah, 50), 1, jumlah))
     opsi = opsi_cek()
     csv_out = siapkan_file(tanya("  Simpan CSV", str(HASIL)))
+    if not csv_out:
+        print(c("  Dibatalkan, file CSV tidak valid.", AMBER))
+        return
     args = bangun_args_cek(out, None, opsi, csv_out, limit)
     if jalan(args, CEK) == 0:
         ringkasan(csv_out)

@@ -91,6 +91,9 @@ class App(tk.Tk):
             self.output.set(path)
 
     def start(self):
+        if not self.output.get().strip():
+            messagebox.showwarning("Nama file kosong", "Isi nama file keluaran.")
+            return
         args = [sys.executable, CLI, "-o", self.output.get().strip()]
         if self.mode.get() == "search":
             args.append("--cari")
