@@ -28,27 +28,6 @@ menawarkan pemasangan otomatis). Render JavaScript memerlukan Chrome.
 Setelah pemeriksaan, ringkasan menampilkan jumlah per verdict dan 15 domain
 dengan skor tertinggi. Hasil lengkap tersimpan sebagai CSV.
 
-## Keputusan desain
-
-- **Warna**: merah penanda terindikasi atau diblokir, kuning penanda perlu dicek
-  manual, hijau penanda bersih, abu-abu untuk keterangan. Setiap warna selalu
-  didampingi teks verdict, jadi informasi tidak bergantung pada warna saja.
-- **Kontras**: semua warna memakai palet 256 dengan rasio minimal 4.5:1. Merah
-  memakai dua varian karena tidak ada satu merah yang lolos di latar terang dan
-  gelap sekaligus. Terminal gelap memakai merah terang, terminal terang memakai
-  merah tua.
-- **Tema**: deteksi otomatis lewat `COLORFGBG`. Bisa dipaksa dengan
-  `set MENU_TEMA=terang` atau `set MENU_TEMA=gelap`.
-- **Urutan menu**: dari yang paling sering dipakai (cek domain) ke yang paling
-  jarang (perbarui blocklist). Alur lengkap ditaruh terakhir karena menggabungkan
-  dua langkah.
-- **Default**: workers 8 dan jeda 0.4 detik dipilih sebagai kompromi kecepatan dan
-  kesopanan terhadap server target. Blocklist dipakai otomatis kalau file tersedia.
-- **Lebar**: garis judul dan kolom tabel mengikuti lebar terminal, minimal 48
-  karakter. Domain panjang dipotong dengan `...`.
-- **State**: ada pesan untuk domain kosong, file tidak ditemukan, kandidat kosong,
-  kegagalan pip, dan folder CSV yang belum ada.
-
 ## Batas
 
 Skor adalah triase, bukan bukti. Situs dengan proteksi bot bisa gagal dibaca.
