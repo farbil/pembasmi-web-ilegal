@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Menu terminal untuk tools2_carijudi dan tools_cekjudi.
 
-    python menu.py
-
-Alur: cari kandidat -> cek indikasi -> lihat ringkasan.
-Tanpa library tambahan (selain yang sudah dipakai kedua tool).
-"""
 import csv
 import os
 import re
